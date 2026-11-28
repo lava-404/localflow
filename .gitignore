@@ -1,0 +1,13 @@
+.build/
+.build-xcode/
+dist/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.dSYM/
