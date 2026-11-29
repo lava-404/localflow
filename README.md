@@ -8,28 +8,35 @@ Inspired by the behaviour documented in the Wispr Flow research reference (push-
 
 ## Install
 
-Requirements: Apple Silicon Mac, macOS 14 (Sonoma) or newer, **full Xcode** (Xcode is needed to compile the GPU shaders of the MLX runtime; Command Line Tools alone are not enough). On Xcode 26 or newer also install the Metal toolchain once: `xcodebuild -downloadComponent MetalToolchain`.
+### Download the app (recommended)
+
+1. Go to the [latest release](https://github.com/lava-404/localflow/releases/latest).
+2. Download **LocalFlow.dmg** (or **LocalFlow-macos-arm64.zip**).
+3. If you downloaded the DMG, open it and drag **LocalFlow** into your **Applications** folder. If you downloaded the ZIP, unzip it and move **LocalFlow.app** into Applications.
+4. Open LocalFlow. Because the app is not notarised yet, macOS may warn you the first time: **right-click LocalFlow in Applications → Open → Open**. If macOS still blocks it, go to **System Settings → Privacy & Security** and choose **Open Anyway** for LocalFlow.
+
+**Requirements:** Apple Silicon Mac (M3 or newer recommended) running macOS 14 (Sonoma) or newer.
+
+### First launch
+
+1. Grant **Microphone** permission so LocalFlow can hear you.
+2. Grant **Accessibility** permission so it can insert text into the app you're using.
+3. Grant **Input Monitoring** permission so it can detect the global shortcut.
+4. Choose and download a speech model. The model downloads once and may take a few minutes to compile on first launch.
+5. Optional: download a language model for AI-powered grammar and clarity cleanup.
+
+Once setup is complete, click into any text field, **hold Control + Option**, speak, and release to insert your text.
+
+### Build from source (for developers)
+
+Requires full Xcode (Command Line Tools alone are not enough). On Xcode 26+, install the Metal toolchain once:
 
 ```bash
-unzip LocalFlow-source.zip && cd LocalFlow
+xcodebuild -downloadComponent MetalToolchain
+git clone https://github.com/lava-404/localflow.git
+cd localflow
 ./scripts/install.sh
 ```
-
-That runs the self-tests, builds a release app, signs it ad-hoc, copies it to `/Applications` and launches it. The first build downloads and compiles dependencies and takes several minutes. To only build: `./scripts/build_app.sh` produces `dist/LocalFlow.app`, `dist/LocalFlow-macos-arm64.zip` and `dist/LocalFlow.dmg`.
-
-A normal user can then share the resulting `.zip`/`.dmg`; on another Mac, right-click the app > Open the first time (it is not notarised).
-
-### First run (Setup page opens automatically)
-1. **Microphone**: allow.
-2. **Accessibility**: needed to paste into other apps and read the text around the cursor. Add LocalFlow in System Settings > Privacy & Security > Accessibility.
-3. **Input Monitoring**: needed for the global shortcut.
-4. **Speech model**: pick one and press Download (one-time, from Hugging Face). The first load also compiles the Core ML model for your Neural Engine.
-5. Optional: Models > download a language model for grammar and clarity edits.
-
-Then click any text field, hold **Control+Option**, speak, release.
-
-### Keeping permissions between builds
-Ad-hoc signed builds change identity on each rebuild, so macOS may ask for permissions again. Create a self-signed code-signing certificate in Keychain Access (Certificate Assistant > Create a Certificate > Code Signing) and build with `CODESIGN_IDENTITY="My Cert Name" ./scripts/install.sh`.
 
 ## Using it
 
