@@ -41,6 +41,8 @@ TOKENIZER="$DERIVED/SourcePackages/checkouts/mlx-swift-examples/Libraries/MLXLMC
 
 [[ -f "$TOKENIZER" ]] || die "MLX Tokenizer.swift not found at $TOKENIZER"
 
+chmod u+w "$TOKENIZER"
+
 if grep -q 'BinaryDistinctString("tokenizer_class")' "$TOKENIZER"; then
   say "MLX tokenizer patch already applied"
 else
